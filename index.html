@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Check Eligibility | Govt Scheme Platform{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <h1 class="hero-title">Find Government Schemes You Qualify For</h1>
+  <p class="hero-sub">Fill in your details below and we'll instantly match you with eligible central &amp; state government schemes.</p>
+</section>
+
+<div class="form-card">
+  <div class="form-card-header">
+    <h2>Eligibility Form</h2>
+  </div>
+
+  <form action="{% url 'check_eligibility' %}" method="POST" class="eligibility-form">
+    {% csrf_token %}
+
+    <div class="form-grid">
+
+      <!-- User ID -->
+      <div class="form-group">
+        <label for="user_id">User ID <span class="required">*</span></label>
+        <input
+          type="text"
+          id="user_id"
+          name="user_id"
+          placeholder="e.g. USER1234"
+          required
+        />
+        <span class="hint">Your unique user ID</span>
+      </div>
+
+      <!-- Age -->
+      <div class="form-group">
+        <label for="age">Age <span class="required">*</span></label>
+        <input
+          type="number"
+          id="age"
+          name="age"
+          min="1"
+          max="120"
+          placeholder="e.g. 28"
+          required
+        />
+        <span class="hint">Your current age in years</span>
+      </div>
+
+      <!-- Occupation -->
+      <div class="form-group">
+        <label for="occupation">Occupation <span class="required">*</span></label>
+        <select id="occupation" name="occupation" required>
+          <option value="" disabled selected>Select occupation</option>
+          {% for value, label in occupations %}
+            <option value="{{ value }}">{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- Annual Income -->
+      <div class="form-group">
+        <label for="income">Annual Income (₹) <span class="required">*</span></label>
+        <input
+          type="number"
+          id="income"
+          name="income"
+          min="0"
+          placeholder="e.g. 150000"
+          required
+        />
+        <span class="hint">Family annual income in rupees</span>
+      </div>
+
+      <!-- Category -->
+      <div class="form-group">
+        <label for="category">Category <span class="required">*</span></label>
+        <select id="category" name="category" required>
+          <option value="" disabled selected>Select category</option>
+          {% for value, label in categories %}
+            <option value="{{ value }}">{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- State / Location -->
+      <div class="form-group full-width">
+        <label for="location">State / Location <span class="required">*</span></label>
+        <select id="location" name="location" required>
+          <option value="" disabled selected>Select your state</option>
+          {% for state in states %}
+            <option value="{{ state }}">{{ state }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+    </div><!-- .form-grid -->
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary btn-large">
+        🔍 &nbsp; Check Eligible Schemes
+      </button>
+    </div>
+
+  </form>
+</div>
+
+<!-- Info cards -->
+<div class="info-grid">
+  <div class="info-card">
+    <div class="info-icon">📋</div>
+    <div class="info-title">100+ Schemes</div>
+    <div class="info-desc">Central & state government schemes in one place</div>
+  </div>
+  <div class="info-card">
+    <div class="info-icon">⚡</div>
+    <div class="info-title">Instant Results</div>
+    <div class="info-desc">AI-powered matching in under a second</div>
+  </div>
+  <div class="info-card">
+    <div class="info-icon">🔗</div>
+    <div class="info-title">Direct Links</div>
+    <div class="info-desc">Apply directly on official government portals</div>
+  </div>
+</div>
+
+{% endblock %}

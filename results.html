@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Your Eligible Schemes | Govt Scheme Platform{% endblock %}
+
+{% block content %}
+
+<!-- Summary bar -->
+<div class="results-header">
+  <div class="results-summary">
+    <h1 class="results-title">
+      {% if total > 0 %}
+        🎉 &nbsp; {{ total }} Scheme{{ total|pluralize }} Found
+      {% else %}
+        😔 &nbsp; No Schemes Found
+      {% endif %}
+    </h1>
+    <p class="results-sub">
+      Based on your profile —
+      Age: <strong>{{ form_data.age }}</strong>,
+      Occupation: <strong>{{ occupation_display }}</strong>,
+      Income: <strong>₹{{ form_data.income|floatformat:"0" }}</strong>,
+      Category: <strong>{{ category_display }}</strong>,
+      Location: <strong>{{ form_data.location }}</strong>
+    </p>
+  </div>
+  <a href="/" class="btn btn-outline">← Modify Search</a>
+</div>
+
+{% if total == 0 %}
+  <div class="empty-state">
+    <div class="empty-icon">🔍</div>
+    <h2>No matching schemes at the moment</h2>
+    <p>Try adjusting your inputs — some schemes have specific occupation or income limits.</p>
+    <a href="/" class="btn btn-primary">Try Again</a>
+  </div>
+
+{% else %}
+
+  <div class="schemes-grid">
+    {% for scheme in schemes %}
+    <div class="scheme-card">
+
+      <div class="scheme-card-top">
+        <span class="scheme-category scheme-category--{{ scheme.category }}">
+          {{ scheme.category|upper|slice:":3" }}
+        </span>
+        <h3 class="scheme-name">{{ scheme.name }}</h3>
+      </div>
+
+      <p class="scheme-desc">{{ scheme.description }}</p>
+
+      <div class="scheme-benefits">
+        <span class="benefits-label">💰 Benefits</span>
+        <span class="benefits-text">{{ scheme.benefits }}</span>
+      </div>
+
+      {% if scheme.documents_required %}
+      <div class="scheme-docs">
+        <span class="docs-label">📄 Documents</span>
+        <div class="docs-list">
+          {% for doc in scheme.documents_required %}
+            <span class="doc-tag">{{ doc }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="scheme-card-footer">
+        <a
+          href="{{ scheme.application_link }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-sm"
+        >
+          Apply Now →
+        </a>
+        <span class="scheme-id">ID: {{ scheme.scheme_id }}</span>
+      </div>
+
+    </div>
+    {% endfor %}
+  </div>
+
+{% endif %}
+
+<!-- User query summary -->
+<div class="query-summary">
+  <h3>Your Search Summary</h3>
+  <div class="query-grid">
+    <div class="query-item"><span>User ID</span><strong>{{ user_id }}</strong></div>
+    <div class="query-item"><span>Age</span><strong>{{ form_data.age }} years</strong></div>
+    <div class="query-item"><span>Occupation</span><strong>{{ form_data.occupation }}</strong></div>
+    <div class="query-item"><span>Annual Income</span><strong>₹ {{ form_data.income }}</strong></div>
+    <div class="query-item"><span>Category</span><strong>{{ form_data.category }}</strong></div>
+    <div class="query-item"><span>Location</span><strong>{{ form_data.location }}</strong></div>
+    <div class="query-item"><span>Schemes Matched</span><strong class="highlight">{{ total }}</strong></div>
+  </div>
+</div>
+
+{% endblock %}
